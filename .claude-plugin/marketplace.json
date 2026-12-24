@@ -1,0 +1,14 @@
+{
+    "name": "kearisp",
+    "description": "Kearisp's personal collection of Claude Code skills",
+    "owner": {
+        "name": "Kris Papercut"
+    },
+    "plugins": [
+        {
+            "name": "kp",
+            "source": "./",
+            "description": "General-purpose skills, e.g. generating changelogs and working step by step by a plan"
+        }
+    ]
+}

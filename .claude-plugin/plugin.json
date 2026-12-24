@@ -1,0 +1,11 @@
+{
+    "name": "kp",
+    "description": "General-purpose skills, e.g. generating changelogs and working step by step by a plan",
+    "version": "0.0.1",
+    "license": "MIT",
+    "author": {
+        "name": "Kris Papercut"
+    },
+    "homepage": "https://github.com/kearisp/claude-plugin",
+    "repository": "https://github.com/kearisp/claude-plugin"
+}
