@@ -22,7 +22,7 @@ Or from inside a session:
   type (Breaking Changes, Features, Fixes, …). Submodule-aware: in a monorepo it works on a chosen submodule's
   own history, tags and remote. By default covers the upcoming release: from the latest tag to `HEAD`.
   The entry is proposed as an edit of `CHANGELOG.md`: accept it, or just copy the text from the diff and reject.
-  Examples: `/kp:changelog v1.4.0`, `/kp:changelog packages/api v1.3.0..v1.4.0`.
+  Examples: `/kp:changelog v1.4.0`, `/kp:changelog packages/api v1.4.0`.
 
 - `/kp:step-plan` — describe a task in `.claude/plans/NN-topic.md` and run the skill on that file. Claude asks
   its questions one by one and builds a plan with checkboxes in the same file, then implements it step by step,

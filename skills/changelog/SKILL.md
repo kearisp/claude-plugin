@@ -1,18 +1,17 @@
 ---
 name: changelog
-description: Generate release notes (a changelog entry) in English for any git repository, grouped by change type from Conventional Commits. Use when asked to write, generate or update a changelog or release notes for a tag, a version, a branch or a commit range.
-argument-hint: "[submodule-path] [version | range, e.g. v1.3.0..v1.4.0]"
+description: Generate release notes (a changelog entry) in English for any git repository, grouped by change type from Conventional Commits. Use when asked to write, generate or update a changelog or release notes for a tag, a version or an upcoming release.
+argument-hint: "[submodule-path] [version, e.g. v1.4.0]"
 ---
 
-The usual case is an **upcoming release**: the previous tag exists, the new one will be created together with the release, and the changelog is needed for that release. So by default cover everything from the latest tag to `HEAD`.
+The usual case is an **upcoming release**: the user gives the tag the release will be published with, and that tag doesn't exist yet. The changelog covers everything from the latest existing tag to `HEAD`.
 
 ## Arguments
 
 All optional, in any order. Infer what is missing; ask only when it is genuinely ambiguous.
 
 - **Submodule path or name** (e.g. `packages/api`) — the repository to generate the changelog for.
-- **Version** (e.g. `v1.4.0`) — if there is no such tag yet, it is the upcoming release: latest tag → `HEAD`. If the tag exists: previous tag → that tag.
-- **Range** — `A..B`, used as is.
+- **Version** (e.g. `v1.4.0`) — the tag of the release. A tag that doesn't exist yet is normal, don't question it.
 
 ## Target repository
 
@@ -32,7 +31,7 @@ git -C T describe --tags --abbrev=0                 # latest tag = previous rele
 git -C T log <tag>..HEAD --no-merges --format='%h%x09%s%n%b%x00'
 ```
 
-- `HEAD` is already tagged and no version was given → that tag is the release; start from the one before it (`describe --tags --abbrev=0 HEAD^`).
+- The given version is already tagged, or no version was given and `HEAD` is tagged → that tag is the release: find the previous one with `describe --tags --abbrev=0 <tag>^` and use `<previous>..<tag>`.
 - No tags at all → first release, use the whole history.
 - PR numbers come from `(#123)` in subjects and from merge commits (`log --merges`, for that purpose only).
 
@@ -48,7 +47,7 @@ git -C T log <tag>..HEAD --no-merges --format='%h%x09%s%n%b%x00'
 
 Always deliver the entry by writing it to the target's `CHANGELOG.md` with the Edit tool (Write if the file doesn't exist), in a single call and without asking first. If the file exists, follow its style and put the new entry on top, below the title.
 
-The user copies the text from the IDE's diff preview and often rejects the save. **A rejection is a normal finish, not an error**: don't retry, don't write the file another way, don't ask what was wrong. Don't print the entry in the chat either, copying from the terminal adds extra spaces; just say in one line which range and version it covers.
+The user copies the text from the IDE's diff preview and often rejects the save. **A rejection is a normal finish, not an error**: don't retry, don't write the file another way, don't ask what was wrong. Don't print the entry in the chat either, copying from the terminal adds extra spaces; just say in one line which version it is and which tag it starts from.
 
 Use this template, keeping the order and leaving out empty sections:
 

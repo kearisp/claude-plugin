@@ -4,7 +4,7 @@ description: Turn a task file from .claude/plans/ into a step-by-step plan with 
 argument-hint: "<plan file> [step number]"
 ---
 
-The user writes the task in `.claude/plans/NN-topic.md`: what to do, resources, related files. The plan is built in the same file, below the task, in the language of the task. If there is no plan in the file yet, build it; otherwise continue with the given or the next unfinished step.
+The user writes the task in `.claude/plans/NN-topic.md`: what to do, resources, related files. The plan is built in the same file, below the task. Write it in the user's language, including the headings and status marks from the layout below; if the file already has a plan, keep the wording it uses. If there is no plan in the file yet, build it; otherwise continue with the given or the next unfinished step.
 
 ## File layout
 
@@ -13,18 +13,18 @@ The user writes the task in `.claude/plans/NN-topic.md`: what to do, resources, 
 
 ---
 
-# План виконання
+# Implementation plan
 
-## Крок 1. <Назва> — ВИКОНАНО
+## Step 1. <Title> — DONE
 
 - [x] <what was actually done>
 
-## Крок 2. <Назва>
+## Step 2. <Title>
 
 - [ ] <concrete sub-item>
 - [ ] <concrete sub-item>
 
-Рішення користувача:
+User decisions:
 - <decision and why, only if it isn't obvious from the sub-items>
 ```
 
@@ -48,7 +48,7 @@ Stop there; don't start the first step until the user has seen the plan.
 2. Ask for approval as a separate question with a short summary of the final scope. Answers to earlier questions are not an approval. No application code before it.
 3. Implement exactly the approved scope. If something new comes up or a decision has to change, ask.
 4. Run the affected tests and the other checks the project requires; check the UI in the running app. If something could not be checked, say so.
-5. Tick the sub-items and rewrite those that were done differently, so the text describes what actually exists. Mark the heading `— ВИКОНАНО`.
+5. Tick the sub-items and rewrite those that were done differently, so the text describes what actually exists. Mark the heading `— DONE`.
 6. Report briefly and propose the next step.
 
 ## Moving a step to its own plan
@@ -56,6 +56,6 @@ Stop there; don't start the first step until the user has seen the plan.
 When the user says a step is a separate task:
 
 1. Create `NN-topic.md` with the next free number. Above `---` put the task: the related part of the original text in the user's wording, the resources it needs and a link to the original plan. Below it move the step's sub-items and decisions.
-2. In the original plan leave only the heading, marked `— ВИНЕСЕНО`, with a link to the new file. Fix the other steps if they depended on it.
+2. In the original plan leave only the heading, marked `— MOVED`, with a link to the new file. Fix the other steps if they depended on it.
 
 Don't start working on the new plan unless asked.

@@ -1,6 +1,6 @@
 {
     "name": "kearisp",
-    "description": "Kearisp's personal collection of Claude Code skills",
+    "description": "Kearisp's personal collection of Claude Code skills and hooks",
     "owner": {
         "name": "Kris Papercut"
     },
@@ -8,7 +8,7 @@
         {
             "name": "kp",
             "source": "./",
-            "description": "General-purpose skills, e.g. generating changelogs and working step by step by a plan"
+            "description": "Skills for changelogs, step-by-step plans and ticket descriptions, plus a hook that blocks editing files through Bash in favour of Edit and Write"
         }
     ]
 }

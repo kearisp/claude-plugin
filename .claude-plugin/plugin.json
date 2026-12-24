@@ -1,6 +1,6 @@
 {
     "name": "kp",
-    "description": "General-purpose skills, e.g. generating changelogs and working step by step by a plan",
+    "description": "Skills for changelogs, step-by-step plans and ticket descriptions, plus a hook that blocks editing files through Bash in favour of Edit and Write",
     "version": "0.0.1",
     "license": "MIT",
     "author": {
