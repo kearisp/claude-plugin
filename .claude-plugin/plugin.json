@@ -1,0 +1,11 @@
+{
+    "name": "kp",
+    "description": "Skills for changelogs, step-by-step plans and ticket descriptions, plus a hook that blocks editing files through Bash in favour of Edit and Write",
+    "version": "0.0.1",
+    "license": "MIT",
+    "author": {
+        "name": "Kris Papercut"
+    },
+    "homepage": "https://github.com/kearisp/claude-plugin",
+    "repository": "https://github.com/kearisp/claude-plugin"
+}

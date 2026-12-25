@@ -1,0 +1,17 @@
+{
+    "description": "Blocks editing files through Bash (python scripts, sed -i, heredocs) in favour of Edit and Write",
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/no-bash-edits.py\"",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
+    }
+}
